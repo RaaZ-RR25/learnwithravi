@@ -725,10 +725,21 @@ window.lwrGetSeenQuestionIds=async(sel)=>{
 };
 window.lwrSaveAttempt=async(result)=>{
  const uid=auth.currentUser?.uid;if(!uid)throw new Error("Not signed in");
+ const responses=(result.rows||[]).map((q,index)=>({
+  questionId:String(q.id||"").slice(0,160),
+  questionType:String(q.type||"").slice(0,30),
+  studentAnswer:q.userAnswer===undefined?"":String(q.userAnswer).slice(0,2000),
+  marks:Number(q.marks)||0,
+  isSubjective:!!q.isSubjective,
+  // Browser-calculated only; not independently verified by a trusted server.
+  provisionalCorrect:q.isSubjective?null:!!q.isCorrect,
+  questionNumber:index+1
+ }));
  await addDoc(collection(db,"students",uid,"attempts"),{
   name:result.name,mobile:result.mobile,board:result.board,cls:result.cls,subject:result.subject,chapter:result.chapter,category:result.category,
-  questionIds:result.questionIds||[],startedAt:result.startedAt,submittedAt:result.submittedAt,autoSubmitted:!!result.autoSubmitted,
+  questionIds:result.questionIds||[],responses,startedAt:result.startedAt,submittedAt:result.submittedAt,autoSubmitted:!!result.autoSubmitted,
   score:result.score,maxObj:result.maxObj,earnedObj:result.earnedObj,correct:result.correct,wrong:result.wrong,subjective:result.subjective,totalMarks:result.totalMarks,
+  reviewStatus:"awaiting_teacher_review",
   createdAt:serverTimestamp()
  });
 };
