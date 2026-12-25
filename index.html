@@ -566,7 +566,11 @@ async function prepareTest(cat,setName=''){
   document.getElementById('studentName').readOnly=true;
   document.getElementById('parentMobile').readOnly=true;
   showPage('studentDetails');
- }catch(e){console.error(e);alert('Could not load your question history. Check your internet connection and try again.');}
+ }catch(e){
+  console.error("Question history loading diagnostic:", e);
+  const reason = e && (e.code || e.message) ? (e.code || e.message) : "Unknown error";
+  alert("Could not load your question history. Diagnostic: " + String(reason));
+ }
 }
 function startTest(){
  if(!window.lwrAuth?.currentUser||!window.lwrStudentProfile){alert('Please log in first from Student Access.');showPage('studentAccess');return;}
