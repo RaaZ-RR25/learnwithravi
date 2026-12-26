@@ -42,16 +42,16 @@
 <section id="testPage" class="page"><div class="shell"><div class="testTop"><div><div class="crumb" id="testCrumb"></div><h1 class="pageTitle" id="testHeading">Chapter Test</h1><p class="sub" id="testSub"></p></div><div class="timer" id="timer">60:00</div></div><div class="testLayout"><div class="questionCard"><div class="qMeta"><span id="qCount"></span><span class="tag" id="qType"></span><span id="qMarks"></span></div><h3 id="qText"></h3><div id="qDiagram" class="qDiagram"></div><div id="answerArea"></div><div class="qNav"><button class="btn softBtn" onclick="moveQuestion(-1)" id="prevBtn">← Previous</button><button class="btn darkBtn" onclick="moveQuestion(1)" id="nextBtn">Next →</button></div></div><aside class="sidePanel"><h4>Question palette</h4><div class="palette" id="palette"></div><div class="legend">🟩 Answered<br>⬜ Not answered<br>⬛ Current question</div><hr style="border:0;border-top:1px solid var(--line);margin:14px 0"><div style="font-size:12px;color:var(--muted);line-height:1.5" id="progressText"></div><button class="btn primary" style="width:100%;margin-top:15px" onclick="confirmSubmit()">Submit Test</button></aside></div></div></section>
 <section id="resultPage" class="page"><div class="shell"><div class="crumb">Test / Result</div><div id="resultContent"></div></div></section>
 <section id="studentAccess" class="page"><div class="shell"><div class="crumb">Home / Student Access</div><h1 class="pageTitle">Student registration & login</h1><p class="pageIntro">Create an account with your name, mobile number and password. Use the same details whenever you return.</p><div class="panel" style="max-width:620px"><div class="field"><label>Student's full name (registration)</label><input id="accessName" placeholder="Your name" autocomplete="name"></div><div class="field" style="margin-top:13px"><label>Parent's mobile number</label><input id="accessMobile" inputmode="numeric" placeholder="10-digit mobile number" maxlength="10" autocomplete="tel"></div><div class="field" style="margin-top:13px"><label>Password</label><input id="accessPassword" type="password" placeholder="At least 8 characters" autocomplete="current-password"></div><div class="field" style="margin-top:13px"><label>Confirm password (registration)</label><input id="accessConfirmPassword" type="password" placeholder="Re-enter password" autocomplete="new-password"></div><div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:17px"><button class="btn primary" onclick="studentRegister()">Create account</button><button class="btn darkBtn" onclick="studentLookup()">Log in</button></div><div class="notice">No OTP is used, so mobile numbers are not verified. Keep your password private. Password recovery will require teacher assistance.</div><div id="accessMessage"></div></div></div></section>
-<section id="homework" class="page"><div class="shell"><div class="crumb">Home / Homework</div><h1 class="pageTitle">Homework submission</h1><p class="pageIntro">Send your completed homework directly to Ravi Sir. Upload a clear photo or PDF.</p><div class="panel" style="max-width:720px"><div class="formGrid">
+<section id="homework" class="page"><div class="shell"><div class="crumb">Home / Homework</div><h1 class="pageTitle">Homework submission</h1><p class="pageIntro">Send your completed homework directly to Ravi Sir. Upload one PDF file (maximum 5 MB).</p><div class="panel" style="max-width:720px"><div class="formGrid">
 <div class="field"><label for="hwStudentName">Student name</label><input id="hwStudentName" placeholder="Enter your full name" maxlength="100" required></div>
 <div class="field"><label for="hwMobile">Parent's mobile number</label><input id="hwMobile" inputmode="numeric" maxlength="10" placeholder="10-digit mobile number" required></div>
 <div class="field"><label for="hwBoard">Board</label><select id="hwBoard"><option value="ICSE">ICSE</option><option value="CBSE">CBSE</option></select></div>
 <div class="field"><label for="hwClass">Class</label><select id="hwClass"><option>Class 5</option><option>Class 6</option><option>Class 7</option><option>Class 8</option><option>Class 9</option><option>Class 10</option><option>Class 11</option><option>Class 12</option></select></div>
 <div class="field"><label for="hwSubject">Subject</label><input id="hwSubject" placeholder="e.g. Mathematics" maxlength="80" required></div>
 <div class="field"><label for="hwChapter">Chapter</label><input id="hwChapter" placeholder="Chapter name" maxlength="120" required></div>
-<div class="field full"><label for="hwFile">Homework file (photo or PDF)</label><input id="hwFile" type="file" accept="image/jpeg,image/png,image/webp,application/pdf" required><small style="display:block;margin-top:7px;color:var(--muted)">Maximum file size: 5 MB. Accepted: JPG, PNG, WEBP or PDF.</small></div>
+<div class="field full"><label for="hwFile">Homework file (PDF only)</label><input id="hwFile" type="file" accept=".pdf,application/pdf" required><small style="display:block;margin-top:7px;color:var(--muted)">PDF files only. Maximum file size: 5 MB.</small></div>
 <div class="field full"><label for="hwMessage">Message (optional)</label><textarea id="hwMessage" placeholder="Add a note for Ravi Sir" maxlength="500"></textarea></div>
-</div><div class="notice">Check that the photo is clear and all pages are included before submitting. Your name and parent mobile number will be included with the file.</div><div class="field full" style="margin:16px 0"><label>Security verification</label><div class="g-recaptcha" data-sitekey="6LcepVAuAAAAAJhMnXV-xKpgAXU3fBpdzIomC0zS"></div></div><div id="homeworkStatus" role="status" aria-live="polite"></div><button id="hwSubmitBtn" class="btn darkBtn" type="button" onclick="submitHomeworkForm()">Submit Homework</button></div></div></section>
+</div><div class="notice">Please check that your PDF contains all homework pages. Your name and parent mobile number will be saved with the submission.</div><div class="field full" style="margin:16px 0"><label>Security verification</label><div class="g-recaptcha" data-sitekey="6LcepVAuAAAAAJhMnXV-xKpgAXU3fBpdzIomC0zS"></div></div><div id="homeworkStatus" role="status" aria-live="polite"></div><button id="hwSubmitBtn" class="btn darkBtn" type="button" onclick="submitHomeworkForm()">Submit Homework</button></div></div></section>
 <section id="teacherLogin" class="page"><div class="shell"><div class="crumb">Home / Teacher Login</div><h1 class="pageTitle">Teacher workspace</h1><p class="pageIntro">Manage chapters and manually add or edit your question bank.</p><div class="panel" style="max-width:500px"><div class="field"><label>Teacher password</label><input id="teacherPin" type="password" placeholder="Enter your private teacher password"></div><button class="btn darkBtn" style="margin-top:15px" onclick="teacherLogin()">Open Teacher Dashboard →</button><div class="notice">On first use, create a password for this browser. This local password gate is only a prototype; server-side authentication is required before public launch.</div></div></div></section>
 <section id="teacher" class="page"><div class="shell"><div class="crumb">Teacher / Dashboard</div><h1 class="pageTitle">Teacher Dashboard</h1><p class="pageIntro">Add textbook questions manually. New questions are stored in this browser in this prototype.</p><div class="adminTabs"><button class="active" onclick="adminTab('add',this)">Add question</button><button onclick="adminTab('manage',this)">Manage questions</button><button onclick="adminTab('backup',this)">Backup & data</button></div><div id="adminAdd" class="panel"><h3 style="margin-top:0">Add a question</h3><div class="formGrid"><div class="field"><label>Board</label><select id="aqBoard"><option>ICSE</option><option>CBSE</option></select></div><div class="field"><label>Class</label><select id="aqClass"><option>Class 5</option><option>Class 6</option><option>Class 7</option></select></div><div class="field"><label>Subject</label><input id="aqSubject" placeholder="e.g. Physics"></div><div class="field"><label>Chapter</label><input id="aqChapter" placeholder="e.g. Sound"></div><div class="field"><label>Question format</label><select id="aqType" onchange="toggleOptionFields()"><option value="mcq">Objective – MCQ</option><option value="truefalse">Objective – True/False</option><option value="fill">Objective – Fill in the blank (select option)</option><option value="short">Subjective – Short answer</option><option value="long">Subjective – Long answer</option><option value="numerical">Subjective – Numerical</option></select></div><div class="field"><label>Marks</label><input id="aqMarks" type="number" min="1" value="1"></div><div class="field full"><label>Question text</label><textarea id="aqQuestion" placeholder="Write the question exactly as it should appear"></textarea></div><div class="field full" id="aqOptionsWrap"><label>Options (separate each option with | )</label><input id="aqOptions" placeholder="Option A | Option B | Option C | Option D"></div><div class="field full" id="aqAnswerWrap"><label>Correct answer (objective) / Model answer (subjective)</label><textarea id="aqAnswer" placeholder="Enter the correct answer or marking guidance"></textarea></div><div class="field full"><label>Source / textbook page (optional)</label><input id="aqSource" placeholder="e.g. Uploaded page 11, exercise C"></div></div><button class="btn primary" style="margin-top:17px" onclick="addQuestion()">Save question</button><span id="addFeedback" style="font-size:12px;margin-left:10px"></span></div><div id="adminManage" class="panel hidden"><div style="display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap"><h3 style="margin:0">Question bank</h3><span id="questionCount" class="tag"></span></div><div class="tableWrap" id="questionTable" style="margin-top:15px"></div></div><div id="adminBackup" class="panel hidden"><h3 style="margin-top:0">Backup and data</h3><p class="sub">Export your custom questions to a JSON file and keep a copy. This browser-only prototype does not synchronise across devices.</p><button class="btn darkBtn" onclick="exportData()">Export question bank</button><div class="field" style="margin-top:18px"><label>Import a previous JSON backup</label><input type="file" id="importFile" accept=".json,application/json"></div><button class="btn softBtn" style="margin-top:10px" onclick="importData()">Import backup</button><div class="notice">Keep backups before clearing browser data. Do not enter real student personal information until secure backend storage is connected.</div></div></div></section>
 </main>
@@ -643,28 +643,74 @@ async function submitHomeworkForm(){
  const subject=document.getElementById('hwSubject').value.trim(),chapter=document.getElementById('hwChapter').value.trim();
  const message=document.getElementById('hwMessage').value.trim(),file=document.getElementById('hwFile').files[0];
  const say=msg=>{status.innerHTML='<div class="notice">'+escapeHtml(msg)+'</div>';status.scrollIntoView({behavior:'smooth',block:'nearest'});};
- if(!name||!/^[0-9]{10}$/.test(mobile)||!subject||!chapter||!file){say('Please complete all required fields and select a homework file.');return;}
- if(!['image/jpeg','image/png','image/webp','application/pdf'].includes(file.type)){say('Please upload a JPG, PNG, WEBP image or PDF.');return;}
- if(file.size>5*1024*1024){say('The selected file is larger than 5 MB. Please choose a smaller file.');return;}
+ const uploadUrl='https://script.google.com/macros/s/AKfycbyzNmHej4SVB-5DRLxrVMo9BMSFoPMsxVB0AzMQhhkc7dWUh3rPiA2OUgFnotIcN_Jz/exec';
+ if(!name||!/^[0-9]{10}$/.test(mobile)||!subject||!chapter||!file){say('Please complete all required fields and select your homework PDF.');return;}
+ if(!/\.pdf$/i.test(file.name)||!(file.type===''||file.type==='application/pdf'||file.type==='application/octet-stream')){say('Please select a PDF file only.');return;}
+ if(file.size===0||file.size>5*1024*1024){say('The PDF must be larger than 0 bytes and no bigger than 5 MB.');return;}
  if(!window.grecaptcha){say('CAPTCHA could not load. Please refresh the page and try again.');return;}
  let captchaToken='';try{captchaToken=grecaptcha.getResponse();}catch(e){}
  if(!captchaToken){say('Please complete the “I’m not a robot” CAPTCHA verification.');return;}
- btn.disabled=true;btn.textContent='Preparing upload…';say('Preparing your homework file. Please keep this page open.');
+ const fingerprint=[name,mobile,board,studentClass,subject,chapter,message,file.name,file.size,file.lastModified].join('|');
+ if(window.lwrPendingHomeworkFingerprint!==fingerprint){
+  window.lwrPendingHomeworkFingerprint=fingerprint;
+  window.lwrPendingHomeworkSubmissionId=(window.crypto&&crypto.randomUUID)?crypto.randomUUID():('lwr-'+Date.now()+'-'+Math.random().toString(36).slice(2));
+ }
+ const submissionId=window.lwrPendingHomeworkSubmissionId;
+ btn.disabled=true;btn.textContent='Preparing upload…';say('Preparing your PDF. Please keep this page open.');
+ let frame=null,form=null,messageHandler=null,timeoutId=null;
+ const cleanup=()=>{
+  if(timeoutId)clearTimeout(timeoutId);
+  if(messageHandler)window.removeEventListener('message',messageHandler);
+  if(form&&form.parentNode)form.parentNode.removeChild(form);
+  if(frame&&frame.parentNode)frame.parentNode.removeChild(frame);
+ };
  try{
-  const dataUrl=await new Promise((resolve,reject)=>{const reader=new FileReader();reader.onload=()=>resolve(String(reader.result));reader.onerror=()=>reject(new Error('Could not read the selected file.'));reader.readAsDataURL(file);});
-  const payload=new URLSearchParams();
-  payload.set('studentName',name);payload.set('mobile',mobile);payload.set('board',board);payload.set('studentClass',studentClass);
-  payload.set('subject',subject);payload.set('chapter',chapter);payload.set('message',message);payload.set('fileName',file.name);
-  payload.set('mimeType',file.type);payload.set('fileData',dataUrl.split(',')[1]);payload.set('g-recaptcha-response',captchaToken);
-  payload.set('website','');
-  btn.textContent='Sending…';say('Sending your homework to Ravi Sir…');
-  await fetch('https://script.google.com/macros/s/AKfycbyzNmHej4SVB-5DRLxrVMo9BMSFoPMsxVB0AzMQhhkc7dWUh3rPiA2OUgFnotIcN_Jz/exec',{method:'POST',mode:'no-cors',body:payload});
-  say('Your homework submission request has been sent. The website cannot read the Apps Script confirmation in this connection mode. Please contact Ravi Sir if you do not receive an acknowledgement.');
+  const dataUrl=await new Promise((resolve,reject)=>{const reader=new FileReader();reader.onload=()=>resolve(String(reader.result));reader.onerror=()=>reject(new Error('Could not read the selected PDF.'));reader.readAsDataURL(file);});
+  const base64=dataUrl.split(',')[1]||'';
+  const nonce=(window.crypto&&crypto.randomUUID)?crypto.randomUUID():('nonce-'+Date.now()+'-'+Math.random().toString(36).slice(2));
+  const frameName='lwrHomeworkResponse_'+nonce.replace(/[^a-zA-Z0-9_]/g,'');
+  frame=document.createElement('iframe');frame.name=frameName;frame.title='Homework submission response';frame.style.display='none';frame.setAttribute('aria-hidden','true');
+  document.body.appendChild(frame);
+  form=document.createElement('form');form.method='POST';form.action=uploadUrl;form.target=frameName;form.acceptCharset='UTF-8';form.style.display='none';
+  let studentId='',studentToken='';
+  const signedInUser=window.lwrAuth&&window.lwrAuth.currentUser;
+  if(signedInUser){studentId=signedInUser.uid;studentToken=await signedInUser.getIdToken();}
+  const fields={
+   studentName:name,mobile,board,studentClass,subject,chapter,message,fileName:file.name,
+   mimeType:'application/pdf',fileData:base64,'g-recaptcha-response':captchaToken,website:'',
+   studentId,studentToken,submissionId,responseNonce:nonce
+  };
+  Object.entries(fields).forEach(([key,value])=>{const input=document.createElement('input');input.type='hidden';input.name=key;input.value=String(value??'');form.appendChild(input);});
+  document.body.appendChild(form);
+  btn.textContent='Sending PDF…';say('Uploading your PDF and recording it in the homework register…');
+  const result=await new Promise((resolve,reject)=>{
+   messageHandler=event=>{
+    const data=event.data;
+    if(!data||data.source!=='learn-with-ravi-homework'||data.nonce!==nonce)return;
+    cleanup();
+    if(data.success)resolve(data);else reject(new Error(data.message||'The homework service could not save your submission.'));
+   };
+   window.addEventListener('message',messageHandler);
+   timeoutId=setTimeout(()=>{cleanup();reject(new Error('The server did not return a confirmation. Your details have been kept; please retry using the same PDF.'));},90000);
+   form.submit();
+  });
+  window.lwrPendingHomeworkSubmissionId=null;window.lwrPendingHomeworkFingerprint=null;
   ['hwStudentName','hwMobile','hwSubject','hwChapter','hwMessage','hwFile'].forEach(id=>document.getElementById(id).value='');
   if(window.grecaptcha)grecaptcha.reset();
+  status.innerHTML='<div role="presentation" style="position:fixed;z-index:99999;inset:0;background:rgba(15,23,42,.62);display:grid;place-items:center;padding:20px"><div role="dialog" aria-modal="true" aria-labelledby="hwSuccessTitle" class="panel" style="width:min(100%,440px);text-align:center;padding:28px;box-shadow:0 20px 60px rgba(0,0,0,.28)"><div style="font-size:36px;margin-bottom:8px">😊</div><h2 id="hwSuccessTitle" style="margin:0 0 10px">Fantastic work, '+escapeHtml(name)+'!</h2><p style="margin:0 0 18px">Your homework PDF has been saved successfully and added to Ravi Sir’s homework register.</p><button type="button" class="btn darkBtn" onclick="resetHomeworkForm()">Submit Another Homework</button></div></div>';
+  status.scrollIntoView({behavior:'smooth',block:'nearest'});
  }catch(e){
-  console.error(e);say('The upload request could not be sent. Please check your internet connection and try again.');
- }finally{btn.disabled=false;btn.textContent='Submit Homework';}
+  console.error('Learn with Ravi homework submission:',e);
+  say(e&&e.message?e.message:'We could not confirm the homework submission. Your details have been kept. Please try again.');
+ }finally{
+  cleanup();btn.disabled=false;btn.textContent='Submit Homework';
+ }
+}
+
+function resetHomeworkForm(){
+ const status=document.getElementById('homeworkStatus');
+ status.innerHTML='';
+ document.getElementById('hwStudentName').focus();
 }
 
 async function teacherLogin(){
